@@ -1,5 +1,3 @@
-# SQL to Pandas Cheatsheet
-
 | SQL | Example  | Pandas | Comments |
 | ------- | ------------- | ------------- | --------- |
 | | `SELECT * FROM table`  | `table` | |
