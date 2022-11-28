@@ -1,6 +1,6 @@
 | SQL | Example | Pandas | Comments |
 | ------- | ------------- | ------------- | --------- |
-||<img width=10000/>| <img width=500/> | | 
+||<img width=5000/>| <img width=500/> | | 
 | | `SELECT * FROM table`  | `table` | |
 | LIMIT | `SELECT * FROM table LIMIT 0,10`  | `table[0:10]`  | |
 | | `SELECT col1, col2 FROM table` | `table[['col1','col2']]` | |
