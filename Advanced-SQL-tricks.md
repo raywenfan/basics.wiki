@@ -1,9 +1,38 @@
+> still adding additional comments as I learn, comments welcome :)
+
 ## Fulltext Search in (Postgre)SQL
 
+Example 1x1 table: `col_with_strings = 'a random sentence with words, and more words'` <br/>
+_Qn: How many times does the word 'words' and 'sentence' appear?_
+
+`SELECT 'words' as word, count(*)  FROM table` <br/>
+`WHERE col_with_strings LIKE '% words %'` <br/>
+`UNION` <br/>
+`SELECT 'sentence' as word, count(*)  FROM table` <br/>
+`WHERE col_with_strings LIKE '% sentence %'` <br/>
+OR <br/>
+`SELECT 'words', SUM(CASE WHEN col_with_strings LIKE '% words %' then 1 else 0 end)  FROM table` <br/>
+`UNION` <br/>
+`SELECT 'sentence', SUM(CASE WHEN col_with_strings LIKE '% sentence %' then 1 else 0 end)  FROM table` <br/>
+
+| word | count |
+| ------- | ------------- | 
+words | 1 | 2
+sentence | 1 | 1
+
+Not ideal if we want to count many words. Thankfully PostgreSQL has some functions that can help:
+
+`SELECT * FROM ts_stat('SELECT to_tsvector(col_with_strings) FROM table')` <br/>
+`WHERE word LIKE 'words' OR word LIKE 'sentence'`
+
+| word | ndoc | nentry |
+| ------- | ------------- | ------------- | 
+words | 1 | 2
+sentence | 1 | 1
+
+Notice how we can remove `%` in our query.
 
 ### to_tsvector
-> https://www.postgresql.org/docs/current/textsearch-features.html <br/> 
-> still adding additional comments as I learn, comments welcome :)
 
 `SELECT to_tsvector(col_with_strings) FROM table`
 
@@ -39,13 +68,3 @@ random | 1 | 1
 more | 1 | 1
 and | 1 | 1
 a | 1 | 1
-
-Once we have knowledge of to_tsvector and ts_stat, we can easily count the number of words we want:
-
-`SELECT *  FROM ts_stat('SELECT to_tsvector(col_with_strings) FROM table')` <br/>
-`WHERE word ILIKE 'words' OR word ILIKE 'sentence'`
-
-| word | ndoc | nentry |
-| ------- | ------------- | ------------- | 
-words | 1 | 2
-sentence | 1 | 1
