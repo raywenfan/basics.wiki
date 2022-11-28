@@ -1,5 +1,10 @@
 > still adding additional comments as I learn, comments welcome :)
 
+## random stuff
+
+COALESCE(val1, val2, ...., val_n) -> returns first non-null value. useful in updating null values eg. COALESCE(value,value_if_null)
+
+
 ## Fulltext Search in (Postgre)SQL
 
 Example 1x1 table: `col_with_strings = 'a random sentence with words, and more words'` <br/>
